@@ -32,13 +32,25 @@ class Database {
         return $this->conn;
     }
 
+    private static function getSupabaseUrl() {
+        return getenv('SUPABASE_URL') ?: getenv('NEXT_PUBLIC_SUPABASE_URL') ?: '';
+    }
+
+    private static function getSupabaseKey() {
+        return getenv('SUPABASE_KEY')
+            ?: getenv('SUPABASE_SERVICE_ROLE_KEY')
+            ?: getenv('SUPABASE_ANON_KEY')
+            ?: getenv('NEXT_PUBLIC_SUPABASE_ANON_KEY')
+            ?: '';
+    }
+
     public static function hasSupabase() {
-        return !empty(getenv('SUPABASE_URL')) && !empty(getenv('SUPABASE_KEY'));
+        return !empty(self::getSupabaseUrl()) && !empty(self::getSupabaseKey());
     }
 
     public static function supabaseRequest($method, $endpoint, $body = null, $prefer = null) {
-        $baseUrl = rtrim((string)getenv('SUPABASE_URL'), '/');
-        $apiKey = (string)getenv('SUPABASE_KEY');
+        $baseUrl = rtrim((string)self::getSupabaseUrl(), '/');
+        $apiKey = (string)self::getSupabaseKey();
 
         if (!$baseUrl || !$apiKey || !function_exists('curl_init')) {
             return ['ok' => false, 'code' => 500, 'data' => null, 'error' => 'Supabase not configured'];
