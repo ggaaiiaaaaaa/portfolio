@@ -81,7 +81,7 @@ SELECT
     'Bachelor of Science in Computer Science',
     'Zamboanga City, Philippines',
     'ae202401743@wmsu.edu.ph',
-    '+63 900 000 0000',
+    '+63 962 513 5160',
     'https://www.linkedin.com/in/rhon-james-barcelona-5a506a3a8/',
     'https://github.com/ggaaiiaaaaaa',
     'ITMonsters Production Co.',
