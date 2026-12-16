@@ -29,7 +29,13 @@ if ($db) {
     $snapshot = Database::loadSnapshot();
     $profile = $snapshot['profile'] ?? [];
     $projects = $snapshot['projects'] ?? [];
-    $skillsGrouped = $snapshot['skills_grouped'] ?? [];
+$skillsGrouped = $snapshot['skills_grouped'] ?? [];
+}
+$site = [];
+if (!empty($profile['site_content'])) {
+    $site = is_array($profile['site_content'])
+        ? $profile['site_content']
+        : (json_decode((string)$profile['site_content'], true) ?: []);
 }
 ?>
 <!DOCTYPE html>
@@ -98,7 +104,7 @@ if ($db) {
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">About Me</h2>
-                        <p class="section-sub">Background, core focus, and education</p>
+                        <p class="section-sub"><?= htmlspecialchars($site['about_sub'] ?? 'Background, core focus, and education') ?></p>
                     </div>
                 </div>
 
@@ -113,19 +119,19 @@ if ($db) {
                             <span class="focus-check">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             </span>
-                            <span><strong>Backend &amp; APIs:</strong> Modular PHP, authentication, and RESTful endpoints</span>
+                            <span><?= htmlspecialchars($site['focus_1'] ?? 'Backend & APIs: Modular PHP, authentication, and RESTful endpoints') ?></span>
                         </li>
                         <li>
                             <span class="focus-check">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             </span>
-                            <span><strong>Databases:</strong> Schema design and query optimization in MySQL &amp; SQLite</span>
+                            <span><?= htmlspecialchars($site['focus_2'] ?? 'Databases: Schema design and query optimization in MySQL & SQLite') ?></span>
                         </li>
                         <li>
                             <span class="focus-check">
                                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                             </span>
-                            <span><strong>Front-End:</strong> Responsive layouts, clean UI, and vanilla JavaScript</span>
+                            <span><?= htmlspecialchars($site['focus_3'] ?? 'Front-End: Responsive layouts, clean UI, and vanilla JavaScript') ?></span>
                         </li>
                     </ul>
 
@@ -138,7 +144,7 @@ if ($db) {
                         <div>
                             <div class="about-meta-label">Location</div>
                             <div class="about-meta-val"><?= htmlspecialchars($profile['location'] ?? 'Zamboanga City, Philippines') ?></div>
-                            <div class="about-meta-sub" style="color: var(--primary); font-weight: 600;">Open to Junior Developer Roles</div>
+                            <div class="about-meta-sub" style="color: var(--primary); font-weight: 600;"><?= htmlspecialchars($site['availability'] ?? 'Open to Junior Developer Roles') ?></div>
                         </div>
                     </div>
                 </div>
@@ -149,7 +155,7 @@ if ($db) {
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">Experience</h2>
-                        <p class="section-sub">Front-end &amp; web development at ITMonsters Production Co.</p>
+                        <p class="section-sub"><?= htmlspecialchars($site['exp_sub'] ?? 'Front-end & web development at ITMonsters Production Co.') ?></p>
                     </div>
                 </div>
 
@@ -203,13 +209,13 @@ if ($db) {
                             </div>
                             <div>
                                 <div class="overview-meta-label">Focus</div>
-                                <div class="overview-meta-value" style="color: var(--primary);">Front-End &amp; WordPress</div>
+                                <div class="overview-meta-value" style="color: var(--primary);"><?= htmlspecialchars($site['exp_focus'] ?? 'Front-End & WordPress') ?></div>
                             </div>
                         </div>
                     </div>
 
                     <div class="overview-summary-text" style="margin-bottom: 0;">
-                        During this internship at <strong>ITMonsters Production Co.</strong>, I led front-end development and WordPress migration for the <strong>Kings Group</strong> cooperative website. Core contributions included building responsive page templates from wireframes, creating interactive JavaScript tools (such as real-time pricing estimators and CV upload forms), configuring Advanced Custom Fields (ACF), auditing Core Web Vitals, and implementing asynchronous AJAX email notifications with custom SMTP configurations.
+                        <?= htmlspecialchars($site['exp_summary'] ?? 'During this internship at ITMonsters Production Co., I led front-end development and WordPress migration for the Kings Group cooperative website. Core contributions included building responsive page templates from wireframes, creating interactive JavaScript tools (such as real-time pricing estimators and CV upload forms), configuring Advanced Custom Fields (ACF), auditing Core Web Vitals, and implementing asynchronous AJAX email notifications with custom SMTP configurations.') ?>
                     </div>
                 </div>
             </section>
@@ -220,7 +226,7 @@ if ($db) {
             <div class="section-header">
                 <div>
                     <h2 class="section-title">Projects</h2>
-                    <p class="section-sub">Selected web applications and systems built with PHP, MySQL, SQLite, and JavaScript</p>
+                    <p class="section-sub"><?= htmlspecialchars($site['proj_sub'] ?? 'Selected web applications and systems built with PHP, MySQL, SQLite, and JavaScript') ?></p>
                 </div>
             </div>
 
@@ -303,7 +309,7 @@ if ($db) {
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">Technical Skills</h2>
-                        <p class="section-sub">Languages, databases, and tools</p>
+                        <p class="section-sub"><?= htmlspecialchars($site['skills_sub'] ?? 'Languages, databases, and tools') ?></p>
                     </div>
                 </div>
 
@@ -328,7 +334,7 @@ if ($db) {
                 <div class="section-header">
                     <div>
                         <h2 class="section-title">Contact</h2>
-                        <p class="section-sub">Send a message or connect directly</p>
+                        <p class="section-sub"><?= htmlspecialchars($site['contact_sub'] ?? 'Send a message or connect directly') ?></p>
                     </div>
                 </div>
 

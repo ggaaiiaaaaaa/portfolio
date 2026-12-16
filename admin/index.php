@@ -268,6 +268,65 @@ $db = $database->getConnection();
                 <label>Resume Bio</label>
                 <textarea id="profBio" class="textarea" style="min-height: 100px;"></textarea>
             </div>
+
+            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
+                <div class="panel-title" style="margin-bottom: 14px;">Portfolio Section Texts</div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>About Subtitle</label>
+                        <input type="text" id="siteAboutSub" class="input" placeholder="Background, core focus, and education">
+                    </div>
+                    <div class="form-group">
+                        <label>Availability Text</label>
+                        <input type="text" id="siteAvailability" class="input" placeholder="Open to Junior Developer Roles">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Core Focus 1</label>
+                    <input type="text" id="siteFocus1" class="input" placeholder="Backend &amp; APIs: Modular PHP, authentication, and RESTful endpoints">
+                </div>
+                <div class="form-group">
+                    <label>Core Focus 2</label>
+                    <input type="text" id="siteFocus2" class="input" placeholder="Databases: Schema design and query optimization in MySQL &amp; SQLite">
+                </div>
+                <div class="form-group">
+                    <label>Core Focus 3</label>
+                    <input type="text" id="siteFocus3" class="input" placeholder="Front-End: Responsive layouts, clean UI, and vanilla JavaScript">
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Experience Subtitle</label>
+                        <input type="text" id="siteExpSub" class="input" placeholder="Front-end &amp; web development at ITMonsters Production Co.">
+                    </div>
+                    <div class="form-group">
+                        <label>Experience Focus</label>
+                        <input type="text" id="siteExpFocus" class="input" placeholder="Front-End &amp; WordPress">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Experience Summary</label>
+                    <textarea id="siteExpSummary" class="textarea" style="min-height: 90px;" placeholder="Summary of what you built and delivered..."></textarea>
+                </div>
+
+                <div class="form-grid-3">
+                    <div class="form-group">
+                        <label>Projects Subtitle</label>
+                        <input type="text" id="siteProjSub" class="input" placeholder="Selected web applications and systems...">
+                    </div>
+                    <div class="form-group">
+                        <label>Skills Subtitle</label>
+                        <input type="text" id="siteSkillsSub" class="input" placeholder="Languages, databases, and tools">
+                    </div>
+                    <div class="form-group">
+                        <label>Contact Subtitle</label>
+                        <input type="text" id="siteContactSub" class="input" placeholder="Send a message or connect directly">
+                    </div>
+                </div>
+            </div>
         </div>
 
         <!-- TAB 4: SKILLS MATRIX -->

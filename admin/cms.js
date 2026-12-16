@@ -234,6 +234,22 @@ function loadProfileData() {
                 document.getElementById('profLinkedIn').value = p.linkedin_url || '';
                 document.getElementById('profGitHub').value = p.github_url || '';
                 document.getElementById('profBio').value = p.bio || '';
+
+                let sc = {};
+                if (p.site_content) {
+                    sc = typeof p.site_content === 'string' ? JSON.parse(p.site_content || '{}') : p.site_content;
+                }
+                document.getElementById('siteAboutSub').value = sc.about_sub || '';
+                document.getElementById('siteAvailability').value = sc.availability || '';
+                document.getElementById('siteFocus1').value = sc.focus_1 || '';
+                document.getElementById('siteFocus2').value = sc.focus_2 || '';
+                document.getElementById('siteFocus3').value = sc.focus_3 || '';
+                document.getElementById('siteExpSub').value = sc.exp_sub || '';
+                document.getElementById('siteExpFocus').value = sc.exp_focus || '';
+                document.getElementById('siteExpSummary').value = sc.exp_summary || '';
+                document.getElementById('siteProjSub').value = sc.proj_sub || '';
+                document.getElementById('siteSkillsSub').value = sc.skills_sub || '';
+                document.getElementById('siteContactSub').value = sc.contact_sub || '';
             }
         });
 }
@@ -254,7 +270,20 @@ function saveProfileChanges() {
         intern_project: document.getElementById('profInternProject').value.trim(),
         linkedin_url: document.getElementById('profLinkedIn').value.trim(),
         github_url: document.getElementById('profGitHub').value.trim(),
-        bio: document.getElementById('profBio').value.trim()
+        bio: document.getElementById('profBio').value.trim(),
+        site_content: {
+            about_sub: document.getElementById('siteAboutSub').value.trim() || 'Background, core focus, and education',
+            availability: document.getElementById('siteAvailability').value.trim() || 'Open to Junior Developer Roles',
+            focus_1: document.getElementById('siteFocus1').value.trim() || 'Backend & APIs: Modular PHP, authentication, and RESTful endpoints',
+            focus_2: document.getElementById('siteFocus2').value.trim() || 'Databases: Schema design and query optimization in MySQL & SQLite',
+            focus_3: document.getElementById('siteFocus3').value.trim() || 'Front-End: Responsive layouts, clean UI, and vanilla JavaScript',
+            exp_sub: document.getElementById('siteExpSub').value.trim() || 'Front-end & web development at ITMonsters Production Co.',
+            exp_focus: document.getElementById('siteExpFocus').value.trim() || 'Front-End & WordPress',
+            exp_summary: document.getElementById('siteExpSummary').value.trim() || 'During this internship at ITMonsters Production Co., I led front-end development and WordPress migration for the Kings Group cooperative website.',
+            proj_sub: document.getElementById('siteProjSub').value.trim() || 'Selected web applications and systems built with PHP, MySQL, SQLite, and JavaScript',
+            skills_sub: document.getElementById('siteSkillsSub').value.trim() || 'Languages, databases, and tools',
+            contact_sub: document.getElementById('siteContactSub').value.trim() || 'Send a message or connect directly'
+        }
     };
 
     if (!payload.full_name || !payload.headline || !payload.email) {

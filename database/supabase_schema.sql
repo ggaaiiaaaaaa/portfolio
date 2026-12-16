@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS profile (
     role_intern TEXT,
     intern_project TEXT,
     resume_url TEXT DEFAULT '#',
+    site_content JSONB NOT NULL DEFAULT '{}'::jsonb,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
