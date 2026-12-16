@@ -41,11 +41,28 @@ if (!empty($profile['site_content'])) {
 <!DOCTYPE html>
 <html lang="en">
 
+<?php
+$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https') ? 'https' : 'http';
+$host = $_SERVER['HTTP_HOST'] ?? 'portfolio-ads-tawny.vercel.app';
+$baseOrigin = $scheme . '://' . $host;
+$ogTitle = ($profile['full_name'] ?? 'Rhon James Barcelona') . ' | ' . ($profile['headline'] ?? 'Junior Developer');
+$ogDesc = $profile['sub_headline'] ?? 'Building practical web applications, REST APIs, and clean interfaces with PHP, MySQL, and JavaScript.';
+$ogImage = $baseOrigin . '/assets/img/profile.jpg';
+?>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($profile['full_name'] ?? 'Rhon James Barcelona') ?> | Resume & Portfolio</title>
-    <meta name="description" content="Software developer resume and portfolio of Rhon James Barcelona. Built with PHP, MySQL, and REST APIs.">
+    <title><?= htmlspecialchars($ogTitle) ?></title>
+    <meta name="description" content="<?= htmlspecialchars($ogDesc) ?>">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?= htmlspecialchars($baseOrigin . '/') ?>">
+    <meta property="og:title" content="<?= htmlspecialchars($ogTitle) ?>">
+    <meta property="og:description" content="<?= htmlspecialchars($ogDesc) ?>">
+    <meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="<?= htmlspecialchars($ogTitle) ?>">
+    <meta name="twitter:description" content="<?= htmlspecialchars($ogDesc) ?>">
+    <meta name="twitter:image" content="<?= htmlspecialchars($ogImage) ?>">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
