@@ -1,0 +1,110 @@
+<?php
+header("Content-Type: application/json");
+header("Access-Control-Allow-Origin: *");
+header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE");
+header("Access-Control-Allow-Headers: Content-Type");
+
+include_once 'database.php';
+include_once '../class/Profile.php';
+
+$database = new Database();
+$db = $database->getConnection();
+
+if (!$db) {
+    echo json_encode(["status" => "error", "message" => "Database connection failed"]);
+    exit;
+}
+
+$profile = new Profile($db);
+$method = $_SERVER['REQUEST_METHOD'];
+
+switch ($method) {
+    case 'GET':
+        $profData = $profile->getProfile();
+        $certs = $profile->getCertifications();
+        echo json_encode([
+            "status" => "success",
+            "profile" => $profData,
+            "certifications" => $certs
+        ]);
+        break;
+
+    case 'PUT':
+    case 'POST':
+        $data = json_decode(file_get_contents("php://input"), true);
+        if (!$data) {
+            echo json_encode(["status" => "error", "message" => "Invalid JSON input"]);
+            exit;
+        }
+
+        // Action check for certification operations
+        if (isset($data['action']) && $data['action'] === 'add_cert') {
+            if (isset($data['title'], $data['organization'], $data['year'])) {
+                $order = isset($data['display_order']) ? (int)$data['display_order'] : 0;
+                $res = $profile->addCertification($data['title'], $data['organization'], $data['year'], $order);
+                if ($res) {
+                    echo json_encode(["status" => "success", "message" => "Certification added successfully"]);
+                } else {
+                    echo json_encode(["status" => "error", "message" => "Failed to add certification"]);
+                }
+            } else {
+                echo json_encode(["status" => "error", "message" => "Missing certification details"]);
+            }
+            exit;
+        }
+
+        // Update profile
+        if (isset($data['id'], $data['full_name'], $data['headline'], $data['email'])) {
+            $result = $profile->updateProfile(
+                (int)$data['id'],
+                $data['full_name'],
+                $data['headline'],
+                $data['sub_headline'] ?? '',
+                $data['bio'] ?? '',
+                $data['university'] ?? '',
+                $data['degree'] ?? '',
+                $data['location'] ?? '',
+                $data['email'],
+                $data['phone'] ?? '',
+                $data['linkedin_url'] ?? '',
+                $data['github_url'] ?? '',
+                $data['company'] ?? 'ITMonsters Production Co.',
+                $data['role_intern'] ?? 'Intern',
+                $data['intern_project'] ?? 'Kings Group Website Redesign'
+            );
+
+            if ($result) {
+                echo json_encode(["status" => "success", "message" => "Profile updated successfully"]);
+            } else {
+                echo json_encode(["status" => "error", "message" => "Failed to update profile"]);
+            }
+        } else {
+            echo json_encode(["status" => "error", "message" => "Missing required profile fields (id, full_name, headline, email)"]);
+        }
+        break;
+
+    case 'DELETE':
+        // Delete certification
+        $certId = $_GET['cert_id'] ?? null;
+        if (!$certId) {
+            $data = json_decode(file_get_contents("php://input"), true);
+            $certId = $data['cert_id'] ?? null;
+        }
+
+        if ($certId) {
+            $result = $profile->deleteCertification((int)$certId);
+            if ($result) {
+                echo json_encode(["status" => "success", "message" => "Certification removed successfully"]);
+            } else {
+                echo json_encode(["status" => "error", "message" => "Failed to remove certification"]);
+            }
+        } else {
+            echo json_encode(["status" => "error", "message" => "Invalid certification ID"]);
+        }
+        break;
+
+    default:
+        echo json_encode(["status" => "error", "message" => "Invalid request method"]);
+        break;
+}
+?>
