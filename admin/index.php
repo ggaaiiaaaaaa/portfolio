@@ -131,10 +131,12 @@ $db = $database->getConnection();
                 </div>
 
                 <nav class="cms-nav" aria-label="CMS sections">
-                    <button class="tab-item active" onclick="showTab('projectsTab', this)">Projects</button>
-                    <button class="tab-item" onclick="showTab('profileTab', this)">Profile &amp; Bio</button>
-                    <button class="tab-item" onclick="showTab('skillsTab', this)">Skills Matrix</button>
-                    <button class="tab-item" onclick="showTab('messagesTab', this)">Inquiries Inbox</button>
+                    <button class="tab-item active" onclick="showTab('heroTab', this)">Hero &amp; Sidebar</button>
+                    <button class="tab-item" onclick="showTab('aboutTab', this)">About Me</button>
+                    <button class="tab-item" onclick="showTab('experienceTab', this)">Experience</button>
+                    <button class="tab-item" onclick="showTab('projectsTab', this)">Projects</button>
+                    <button class="tab-item" onclick="showTab('skillsTab', this)">Technical Skills</button>
+                    <button class="tab-item" onclick="showTab('contactTab', this)">Contact &amp; Inbox</button>
                 </nav>
             </div>
 
@@ -148,238 +150,261 @@ $db = $database->getConnection();
         <main class="cms-main">
             <!-- Summary Stats Bar -->
             <div class="stats-bar">
-            <div class="stat-box">
-                <div class="stat-num" id="statProjects">--</div>
-                <div class="stat-name">Active Projects</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-num" id="statSkills">--</div>
-                <div class="stat-name">Technical Skills</div>
-            </div>
-            <div class="stat-box">
-                <div class="stat-num" id="statMessages" style="color: #2563eb;">--</div>
-                <div class="stat-name">Inquiries Received</div>
-            </div>
-        </div>
-
-        <!-- TAB 1: PROJECTS -->
-        <div id="projectsTab" class="panel active">
-            <div class="panel-top">
-                <div class="panel-title">Projects List</div>
-                <button class="btn-add" onclick="openAddProjectModal()">+ Add New Project</button>
-            </div>
-
-            <div class="table-responsive">
-                <table class="simple-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 50px;">ID</th>
-                            <th>Title</th>
-                            <th>Category</th>
-                            <th>Description</th>
-                            <th>Tags</th>
-                            <th style="width: 140px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="projectsTableBody">
-                        <tr><td colspan="6" style="text-align: center; color: #64748b;">Loading projects...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- TAB 2: PROFILE & RESUME BIO -->
-        <div id="profileTab" class="panel">
-            <div class="panel-top">
-                <div class="panel-title">Profile & Resume Bio Settings</div>
-                <button class="btn-add" onclick="saveProfileChanges()">Save Changes</button>
+                <div class="stat-box">
+                    <div class="stat-num" id="statProjects">--</div>
+                    <div class="stat-name">Active Projects</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statSkills">--</div>
+                    <div class="stat-name">Technical Skills</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-num" id="statMessages" style="color: #059669;">--</div>
+                    <div class="stat-name">Inquiries Received</div>
+                </div>
             </div>
 
             <input type="hidden" id="profId" value="1">
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label>Full Name *</label>
-                    <input type="text" id="profFullName" class="input">
-                </div>
-                <div class="form-group">
-                    <label>Headline *</label>
-                    <input type="text" id="profHeadline" class="input">
-                </div>
-            </div>
 
-            <div class="form-group">
-                <label>Sidebar Pitch / Sub-Headline</label>
-                <input type="text" id="profSubHeadline" class="input">
-            </div>
-
-            <div class="form-grid-3">
-                <div class="form-group">
-                    <label>Email *</label>
-                    <input type="email" id="profEmail" class="input">
+            <!-- SECTION 1: HERO & SIDEBAR -->
+            <div id="heroTab" class="panel active">
+                <div class="panel-top">
+                    <div class="panel-title">Hero &amp; Sidebar</div>
+                    <button class="btn-add" onclick="saveProfileChanges()">Save Changes</button>
                 </div>
-                <div class="form-group">
-                    <label>Phone</label>
-                    <input type="text" id="profPhone" class="input">
-                </div>
-                <div class="form-group">
-                    <label>Location</label>
-                    <input type="text" id="profLocation" class="input">
-                </div>
-            </div>
-
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label>University</label>
-                    <input type="text" id="profUniversity" class="input">
-                </div>
-                <div class="form-group">
-                    <label>Degree</label>
-                    <input type="text" id="profDegree" class="input">
-                </div>
-            </div>
-
-            <div class="form-grid-3">
-                <div class="form-group">
-                    <label>Company</label>
-                    <input type="text" id="profCompany" class="input">
-                </div>
-                <div class="form-group">
-                    <label>Role</label>
-                    <input type="text" id="profRoleIntern" class="input">
-                </div>
-                <div class="form-group">
-                    <label>Primary Project</label>
-                    <input type="text" id="profInternProject" class="input">
-                </div>
-            </div>
-
-            <div class="form-grid-2">
-                <div class="form-group">
-                    <label>LinkedIn URL</label>
-                    <input type="text" id="profLinkedIn" class="input">
-                </div>
-                <div class="form-group">
-                    <label>GitHub URL</label>
-                    <input type="text" id="profGitHub" class="input">
-                </div>
-            </div>
-
-            <div class="form-group">
-                <label>Resume Bio</label>
-                <textarea id="profBio" class="textarea" style="min-height: 100px;"></textarea>
-            </div>
-
-            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
-                <div class="panel-title" style="margin-bottom: 14px;">Portfolio Section Texts</div>
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label>About Subtitle</label>
-                        <input type="text" id="siteAboutSub" class="input" placeholder="Background, core focus, and education">
+                        <label>Full Name *</label>
+                        <input type="text" id="profFullName" class="input">
                     </div>
                     <div class="form-group">
-                        <label>Availability Text</label>
-                        <input type="text" id="siteAvailability" class="input" placeholder="Open to Junior Developer Roles">
+                        <label>Headline / Role *</label>
+                        <input type="text" id="profHeadline" class="input">
                     </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Sidebar Pitch</label>
+                    <input type="text" id="profSubHeadline" class="input">
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>GitHub URL</label>
+                        <input type="text" id="profGitHub" class="input">
+                    </div>
+                    <div class="form-group">
+                        <label>LinkedIn URL</label>
+                        <input type="text" id="profLinkedIn" class="input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: ABOUT ME -->
+            <div id="aboutTab" class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">About Me</div>
+                    <button class="btn-add" onclick="saveProfileChanges()">Save Changes</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Section Subtitle</label>
+                    <input type="text" id="siteAboutSub" class="input">
+                </div>
+
+                <div class="form-group">
+                    <label>About Bio</label>
+                    <textarea id="profBio" class="textarea" style="min-height: 100px;"></textarea>
                 </div>
 
                 <div class="form-group">
                     <label>Core Focus 1</label>
-                    <input type="text" id="siteFocus1" class="input" placeholder="Backend &amp; APIs: Modular PHP, authentication, and RESTful endpoints">
+                    <input type="text" id="siteFocus1" class="input">
                 </div>
                 <div class="form-group">
                     <label>Core Focus 2</label>
-                    <input type="text" id="siteFocus2" class="input" placeholder="Databases: Schema design and query optimization in MySQL &amp; SQLite">
+                    <input type="text" id="siteFocus2" class="input">
                 </div>
                 <div class="form-group">
                     <label>Core Focus 3</label>
-                    <input type="text" id="siteFocus3" class="input" placeholder="Front-End: Responsive layouts, clean UI, and vanilla JavaScript">
+                    <input type="text" id="siteFocus3" class="input">
                 </div>
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label>Experience Subtitle</label>
-                        <input type="text" id="siteExpSub" class="input" placeholder="Front-end &amp; web development at ITMonsters Production Co.">
+                        <label>Degree</label>
+                        <input type="text" id="profDegree" class="input">
                     </div>
                     <div class="form-group">
-                        <label>Experience Focus</label>
-                        <input type="text" id="siteExpFocus" class="input" placeholder="Front-End &amp; WordPress">
+                        <label>University</label>
+                        <input type="text" id="profUniversity" class="input">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Location</label>
+                        <input type="text" id="profLocation" class="input">
+                    </div>
+                    <div class="form-group">
+                        <label>Availability Text</label>
+                        <input type="text" id="siteAvailability" class="input">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: EXPERIENCE -->
+            <div id="experienceTab" class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">Experience</div>
+                    <button class="btn-add" onclick="saveProfileChanges()">Save Changes</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Section Subtitle</label>
+                    <input type="text" id="siteExpSub" class="input">
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Company</label>
+                        <input type="text" id="profCompany" class="input">
+                    </div>
+                    <div class="form-group">
+                        <label>Role</label>
+                        <input type="text" id="profRoleIntern" class="input">
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Primary Project</label>
+                        <input type="text" id="profInternProject" class="input">
+                    </div>
+                    <div class="form-group">
+                        <label>Focus</label>
+                        <input type="text" id="siteExpFocus" class="input">
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label>Experience Summary</label>
-                    <textarea id="siteExpSummary" class="textarea" style="min-height: 90px;" placeholder="Summary of what you built and delivered..."></textarea>
+                    <textarea id="siteExpSummary" class="textarea" style="min-height: 110px;"></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 4: PROJECTS -->
+            <div id="projectsTab" class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">Projects</div>
+                    <button class="btn-add" onclick="openAddProjectModal()">+ Add New Project</button>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 18px;">
+                    <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Section Subtitle</label>
+                        <input type="text" id="siteProjSub" class="input">
+                    </div>
+                    <button class="btn-save" onclick="saveProfileChanges()">Save Text</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="simple-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Description</th>
+                                <th>Tags</th>
+                                <th style="width: 140px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="projectsTableBody">
+                            <tr><td colspan="6" style="text-align: center; color: #64748b;">Loading projects...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 5: TECHNICAL SKILLS -->
+            <div id="skillsTab" class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">Technical Skills</div>
+                    <button class="btn-add" onclick="openAddSkillModal()">+ Add New Skill</button>
+                </div>
+
+                <div style="display: flex; gap: 10px; align-items: flex-end; margin-bottom: 18px;">
+                    <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                        <label>Section Subtitle</label>
+                        <input type="text" id="siteSkillsSub" class="input">
+                    </div>
+                    <button class="btn-save" onclick="saveProfileChanges()">Save Text</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="simple-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">ID</th>
+                                <th>Skill Name</th>
+                                <th>Category</th>
+                                <th>Proficiency</th>
+                                <th style="width: 140px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="skillsTableBody">
+                            <tr><td colspan="5" style="text-align: center; color: #64748b;">Loading skills...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 6: CONTACT & INBOX -->
+            <div id="contactTab" class="panel">
+                <div class="panel-top">
+                    <div class="panel-title">Contact &amp; Inquiries Inbox</div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-cancel" onclick="loadMessages()">Refresh Inbox</button>
+                        <button class="btn-add" onclick="saveProfileChanges()">Save Contact Info</button>
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label>Projects Subtitle</label>
-                    <input type="text" id="siteProjSub" class="input">
+                    <label>Section Subtitle</label>
+                    <input type="text" id="siteContactSub" class="input">
                 </div>
 
-                <div class="form-grid-2">
+                <div class="form-grid-2" style="margin-bottom: 22px;">
                     <div class="form-group">
-                        <label>Skills Subtitle</label>
-                        <input type="text" id="siteSkillsSub" class="input">
+                        <label>Email *</label>
+                        <input type="email" id="profEmail" class="input">
                     </div>
                     <div class="form-group">
-                        <label>Contact Subtitle</label>
-                        <input type="text" id="siteContactSub" class="input">
+                        <label>Phone</label>
+                        <input type="text" id="profPhone" class="input">
                     </div>
                 </div>
-            </div>
-        </div>
 
-        <!-- TAB 4: SKILLS MATRIX -->
-        <div id="skillsTab" class="panel">
-            <div class="panel-top">
-                <div class="panel-title">Technical Skills Matrix</div>
-                <button class="btn-add" onclick="openAddSkillModal()">+ Add New Skill</button>
+                <div class="table-responsive">
+                    <table class="simple-table">
+                        <thead>
+                            <tr>
+                                <th style="width: 50px;">ID</th>
+                                <th>Sender</th>
+                                <th>Email</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                                <th style="width: 140px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="messagesTableBody">
+                            <tr><td colspan="6" style="text-align: center; color: #64748b;">Loading messages...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-
-            <div class="table-responsive">
-                <table class="simple-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 50px;">ID</th>
-                            <th>Skill Name</th>
-                            <th>Category</th>
-                            <th>Proficiency</th>
-                            <th style="width: 140px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="skillsTableBody">
-                        <tr><td colspan="5" style="text-align: center; color: #64748b;">Loading skills...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- TAB 5: INQUIRIES INBOX -->
-        <div id="messagesTab" class="panel">
-            <div class="panel-top">
-                <div class="panel-title">Contact Messages & Inquiries</div>
-                <button class="btn-cancel" onclick="loadMessages()">Refresh</button>
-            </div>
-
-            <div class="table-responsive">
-                <table class="simple-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 50px;">ID</th>
-                            <th>Sender</th>
-                            <th>Email</th>
-                            <th>Subject</th>
-                            <th>Status</th>
-                            <th style="width: 140px;">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="messagesTableBody">
-                        <tr><td colspan="6" style="text-align: center; color: #64748b;">Loading messages...</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
         </main>
     </div>
 
