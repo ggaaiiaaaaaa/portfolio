@@ -48,13 +48,7 @@ $baseOrigin = $scheme . '://' . $host;
 $ogTitle = ($profile['full_name'] ?? 'Rhon James Barcelona') . ' | ' . ($profile['headline'] ?? 'Junior Developer');
 $ogDesc = $profile['sub_headline'] ?? 'Building practical web applications, REST APIs, and clean interfaces with PHP, MySQL, and JavaScript.';
 $profileImg = !empty($site['profile_image']) ? $site['profile_image'] : 'assets/img/profile.jpg';
-if (strpos($profileImg, 'http://') === 0 || strpos($profileImg, 'https://') === 0) {
-    $ogImage = $profileImg;
-} elseif (strpos($profileImg, 'data:') === 0) {
-    $ogImage = $baseOrigin . '/assets/img/profile.jpg';
-} else {
-    $ogImage = $baseOrigin . '/' . ltrim($profileImg, '/');
-}
+$ogImage = $baseOrigin . '/assets/img/og-preview.jpg';
 ?>
 <head>
     <meta charset="UTF-8">
@@ -66,6 +60,8 @@ if (strpos($profileImg, 'http://') === 0 || strpos($profileImg, 'https://') === 
     <meta property="og:title" content="<?= htmlspecialchars($ogTitle) ?>">
     <meta property="og:description" content="<?= htmlspecialchars($ogDesc) ?>">
     <meta property="og:image" content="<?= htmlspecialchars($ogImage) ?>">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="<?= htmlspecialchars($ogTitle) ?>">
     <meta name="twitter:description" content="<?= htmlspecialchars($ogDesc) ?>">
