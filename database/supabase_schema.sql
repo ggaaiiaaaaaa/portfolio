@@ -63,10 +63,11 @@ ALTER TABLE projects DISABLE ROW LEVEL SECURITY;
 ALTER TABLE skills DISABLE ROW LEVEL SECURITY;
 ALTER TABLE messages DISABLE ROW LEVEL SECURITY;
 
--- Seed Profile
+-- Seed Profile (only if empty)
 INSERT INTO profile (
     full_name, headline, sub_headline, bio, university, degree, location, email, phone, linkedin_url, github_url, company, role_intern, intern_project
-) VALUES (
+)
+SELECT
     'Rhon James Barcelona',
     'Junior Developer',
     'Bachelor of Science in Computer Science at Western Mindanao State University',
@@ -81,9 +82,9 @@ INSERT INTO profile (
     'ITMonsters Production Co.',
     'Intern (Creative Department)',
     'Kings Manpower Website Redesign'
-);
+WHERE NOT EXISTS (SELECT 1 FROM profile);
 
--- Seed Projects
+-- Seed Projects (skips existing slugs)
 INSERT INTO projects (title, slug, project_type, description, repo_url, live_url, image_url, is_featured, display_order, tags) VALUES
 (
     'LogiFlow',
@@ -120,19 +121,24 @@ INSERT INTO projects (title, slug, project_type, description, repo_url, live_url
     1,
     3,
     '["PHP", "WordPress CMS", "JavaScript", "ACF", "MySQL"]'::jsonb
-);
+)
+ON CONFLICT (slug) DO NOTHING;
 
--- Seed Skills
-INSERT INTO skills (name, category, proficiency, display_order) VALUES
-('PHP', 'Backend & Database', 88, 1),
-('MySQL / SQL', 'Backend & Database', 85, 2),
-('HTML5 & CSS3', 'Frontend', 90, 3),
-('JavaScript (ES6+)', 'Frontend', 85, 4),
-('Kotlin', 'Mobile & Tools', 80, 5),
-('Android SDK', 'Mobile & Tools', 75, 6),
-('RESTful APIs', 'Backend & Database', 85, 7),
-('Git & GitHub', 'Mobile & Tools', 80, 8),
-('WordPress & CMS', 'Backend & Database', 82, 9),
-('Responsive Web Design', 'Frontend', 92, 10),
-('Query Optimization', 'Backend & Database', 85, 11),
-('Bootstrap & UI frameworks', 'Frontend', 80, 12);
+-- Seed Skills (only if empty)
+INSERT INTO skills (name, category, proficiency, display_order)
+SELECT v.name, v.category, v.proficiency, v.display_order
+FROM (VALUES
+    ('PHP', 'Backend & Database', 88, 1),
+    ('MySQL / SQL', 'Backend & Database', 85, 2),
+    ('HTML5 & CSS3', 'Frontend', 90, 3),
+    ('JavaScript (ES6+)', 'Frontend', 85, 4),
+    ('Kotlin', 'Mobile & Tools', 80, 5),
+    ('Android SDK', 'Mobile & Tools', 75, 6),
+    ('RESTful APIs', 'Backend & Database', 85, 7),
+    ('Git & GitHub', 'Mobile & Tools', 80, 8),
+    ('WordPress & CMS', 'Backend & Database', 82, 9),
+    ('Responsive Web Design', 'Frontend', 92, 10),
+    ('Query Optimization', 'Backend & Database', 85, 11),
+    ('Bootstrap & UI frameworks', 'Frontend', 80, 12)
+) AS v(name, category, proficiency, display_order)
+WHERE NOT EXISTS (SELECT 1 FROM skills);
