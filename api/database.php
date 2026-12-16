@@ -32,7 +32,77 @@ class Database {
         return $this->conn;
     }
 
+    public static function hasSupabase() {
+        return !empty(getenv('SUPABASE_URL')) && !empty(getenv('SUPABASE_KEY'));
+    }
+
+    public static function supabaseRequest($method, $endpoint, $body = null, $prefer = null) {
+        $baseUrl = rtrim((string)getenv('SUPABASE_URL'), '/');
+        $apiKey = (string)getenv('SUPABASE_KEY');
+
+        if (!$baseUrl || !$apiKey || !function_exists('curl_init')) {
+            return ['ok' => false, 'code' => 500, 'data' => null, 'error' => 'Supabase not configured'];
+        }
+
+        $headers = [
+            'apikey: ' . $apiKey,
+            'Authorization: Bearer ' . $apiKey,
+            'Content-Type: application/json'
+        ];
+        if ($prefer) {
+            $headers[] = 'Prefer: ' . $prefer;
+        }
+
+        $ch = curl_init($baseUrl . '/rest/v1/' . ltrim($endpoint, '/'));
+        curl_setopt_array($ch, [
+            CURLOPT_CUSTOMREQUEST => strtoupper($method),
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 10,
+            CURLOPT_HTTPHEADER => $headers
+        ]);
+
+        if ($body !== null) {
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body, JSON_UNESCAPED_SLASHES));
+        }
+
+        $resp = curl_exec($ch);
+        $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        $err = curl_error($ch);
+        curl_close($ch);
+
+        $decoded = $resp ? json_decode($resp, true) : null;
+        return [
+            'ok' => ($code >= 200 && $code < 300),
+            'code' => $code,
+            'data' => $decoded,
+            'error' => $err ?: ($decoded['message'] ?? null)
+        ];
+    }
+
     public static function loadSnapshot() {
+        if (self::hasSupabase()) {
+            $profRes = self::supabaseRequest('GET', 'profile?select=*&order=id.asc&limit=1');
+            $projRes = self::supabaseRequest('GET', 'projects?select=*&order=display_order.asc,id.asc');
+            $skillRes = self::supabaseRequest('GET', 'skills?select=*&order=display_order.asc,id.asc');
+
+            if ($profRes['ok'] && $projRes['ok'] && $skillRes['ok']) {
+                $grouped = [];
+                foreach ($skillRes['data'] ?? [] as $s) {
+                    $cat = $s['category'] ?? 'Other';
+                    if (!isset($grouped[$cat])) {
+                        $grouped[$cat] = [];
+                    }
+                    $grouped[$cat][] = $s;
+                }
+
+                return [
+                    'profile' => $profRes['data'][0] ?? [],
+                    'projects' => $projRes['data'] ?? [],
+                    'skills_grouped' => $grouped
+                ];
+            }
+        }
+
         $path = __DIR__ . '/../database/data.json';
         if (!file_exists($path)) {
             return ['profile' => [], 'projects' => [], 'skills_grouped' => []];

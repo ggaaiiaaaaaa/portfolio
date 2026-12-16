@@ -11,7 +11,35 @@ $database = new Database();
 $db = $database->getConnection();
 
 if (!$db) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+    $method = $_SERVER['REQUEST_METHOD'];
+
+    if (Database::hasSupabase()) {
+        if ($method === 'GET') {
+            $res = Database::supabaseRequest('GET', 'profile?select=*&order=id.asc&limit=1');
+            echo json_encode($res['ok']
+                ? ["status" => "success", "profile" => $res['data'][0] ?? [], "certifications" => []]
+                : ["status" => "error", "message" => $res['error'] ?? "Failed to fetch profile"]);
+            exit;
+        }
+        if ($method === 'PUT' || $method === 'POST') {
+            $data = json_decode(file_get_contents("php://input"), true);
+            if (!$data) {
+                echo json_encode(["status" => "error", "message" => "Invalid JSON input"]);
+                exit;
+            }
+            unset($data['id'], $data['created_at']);
+            $data['updated_at'] = date('c');
+            $res = Database::supabaseRequest('PATCH', 'profile?id=eq.1', $data, 'return=representation');
+            echo json_encode($res['ok']
+                ? ["status" => "success", "message" => "Profile updated successfully", "profile" => $res['data'][0] ?? []]
+                : ["status" => "error", "message" => $res['error'] ?? "Failed to update profile"]);
+            exit;
+        }
+        echo json_encode(["status" => "error", "message" => "Method not allowed"]);
+        exit;
+    }
+
+    if ($method !== 'GET') {
         echo json_encode(["status" => "error", "message" => "Read-only mode without database"]);
         exit;
     }
