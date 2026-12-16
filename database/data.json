@@ -1,0 +1,194 @@
+{
+    "profile": {
+        "id": 1,
+        "full_name": "Rhon James Barcelona",
+        "headline": "Junior Developer",
+        "sub_headline": "Bachelor of Science in Computer Science at Western Mindanao State University",
+        "bio": "Currently studying at WMSU, passionate about building web and mobile applications with modular PHP, robust database schemas, and modern dynamic interfaces.",
+        "university": "Western Mindanao State University",
+        "degree": "Bachelor of Science in Computer Science",
+        "location": "Zamboanga City, Philippines",
+        "email": "ae202401743@wmsu.edu.ph",
+        "phone": "+63 900 000 0000",
+        "linkedin_url": "https://www.linkedin.com/in/rhon-james-barcelona-5a506a3a8/",
+        "github_url": "https://github.com/ggaaiiaaaaaa",
+        "company": "ITMonsters Production Co.",
+        "role_intern": "Intern (Creative Department)",
+        "intern_project": "Kings Manpower Website Redesign",
+        "resume_url": "#",
+        "created_at": "2026-09-24 11:16:04",
+        "updated_at": "2026-12-17 00:35:20"
+    },
+    "projects": [
+        {
+            "id": 6,
+            "title": "LogiFlow",
+            "slug": "logiflow",
+            "project_type": "Full Stack",
+            "description": "Logistics and workflow management web application designed to streamline shipment tracking, task coordination, and operational status updates.",
+            "repo_url": "https://github.com/Neith-non/logiflow",
+            "live_url": "#",
+            "image_url": "assets/img/projects/logiflow.jpg",
+            "icon_svg": null,
+            "is_featured": 1,
+            "views_count": 0,
+            "display_order": 1,
+            "created_at": "2026-12-16 23:50:27",
+            "tags": [
+                "Full Stack",
+                "Web App",
+                "Database",
+                "REST API"
+            ]
+        },
+        {
+            "id": 7,
+            "title": "JTYeo Leave & Attendance System",
+            "slug": "jtyeo-leave-management",
+            "project_type": "Full Stack",
+            "description": "Staff and administrator leave and attendance management system for JTYeo CPA featuring leave requests, approvals, attendance corrections, overtime, DTR printing, and ZKTeco ADMS integration.",
+            "repo_url": "https://github.com/ggaaiiaaaaaa/leave-management",
+            "live_url": "https://jtyeoaccounting.com/",
+            "image_url": "assets/img/projects/leave-management.jpg",
+            "icon_svg": null,
+            "is_featured": 1,
+            "views_count": 0,
+            "display_order": 2,
+            "created_at": "2026-12-16 23:50:27",
+            "tags": [
+                "PHP",
+                "SQLite",
+                "JavaScript",
+                "CSS3",
+                "ZKTeco ADMS"
+            ]
+        },
+        {
+            "id": 4,
+            "title": "Kings Manpower",
+            "slug": "kings-group-redesign",
+            "project_type": "Full Stack",
+            "description": "Enterprise cooperative platform featuring multi-step career application wizards, drag-and-drop CV parsing, team builder cost estimator, and advanced ACF integration.",
+            "repo_url": "https://github.com/ggaaiiaaaaaa",
+            "live_url": "https://kingsgroup.com.ph/",
+            "image_url": "assets/img/projects/kings-manpower.jpg",
+            "icon_svg": null,
+            "is_featured": 1,
+            "views_count": 0,
+            "display_order": 3,
+            "created_at": "2026-09-24 11:16:04",
+            "tags": [
+                "PHP",
+                "WordPress CMS",
+                "JavaScript",
+                "ACF",
+                "MySQL"
+            ]
+        }
+    ],
+    "skills_grouped": {
+        "Frontend": [
+            {
+                "id": 3,
+                "name": "HTML5 & CSS3",
+                "category": "Frontend",
+                "proficiency": 90,
+                "display_order": 3,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 4,
+                "name": "JavaScript (ES6+)",
+                "category": "Frontend",
+                "proficiency": 85,
+                "display_order": 4,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 10,
+                "name": "Responsive Web Design",
+                "category": "Frontend",
+                "proficiency": 92,
+                "display_order": 10,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 12,
+                "name": "Bootstrap & UI frameworks",
+                "category": "Frontend",
+                "proficiency": 80,
+                "display_order": 12,
+                "created_at": "2026-09-24 11:16:04"
+            }
+        ],
+        "Backend & Database": [
+            {
+                "id": 1,
+                "name": "PHP",
+                "category": "Backend & Database",
+                "proficiency": 88,
+                "display_order": 1,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 2,
+                "name": "MySQL / SQL",
+                "category": "Backend & Database",
+                "proficiency": 85,
+                "display_order": 2,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 7,
+                "name": "RESTful APIs",
+                "category": "Backend & Database",
+                "proficiency": 85,
+                "display_order": 7,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 9,
+                "name": "WordPress & CMS",
+                "category": "Backend & Database",
+                "proficiency": 82,
+                "display_order": 9,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 11,
+                "name": "Query Optimization",
+                "category": "Backend & Database",
+                "proficiency": 85,
+                "display_order": 11,
+                "created_at": "2026-09-24 11:16:04"
+            }
+        ],
+        "Mobile & Tools": [
+            {
+                "id": 5,
+                "name": "Kotlin",
+                "category": "Mobile & Tools",
+                "proficiency": 80,
+                "display_order": 5,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 6,
+                "name": "Android SDK",
+                "category": "Mobile & Tools",
+                "proficiency": 75,
+                "display_order": 6,
+                "created_at": "2026-09-24 11:16:04"
+            },
+            {
+                "id": 8,
+                "name": "Git & GitHub",
+                "category": "Mobile & Tools",
+                "proficiency": 80,
+                "display_order": 8,
+                "created_at": "2026-09-24 11:16:04"
+            }
+        ],
+        "Soft Skills": []
+    }
+}

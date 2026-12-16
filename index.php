@@ -13,16 +13,23 @@ require_once __DIR__ . '/class/Skill.php';
 $database = new Database();
 $db = $database->getConnection();
 
-$dbTest = new DbTest($db);
-$dbStatus = $dbTest->checkConnection();
+if ($db) {
+    $dbTest = new DbTest($db);
+    $dbStatus = $dbTest->checkConnection();
 
-$profileObj = new Profile($db);
-$projectObj = new Project($db);
-$skillObj = new Skill($db);
+    $profileObj = new Profile($db);
+    $projectObj = new Project($db);
+    $skillObj = new Skill($db);
 
-$profile = $profileObj->getProfile();
-$projects = $projectObj->getAllProjects();
-$skillsGrouped = $skillObj->getSkillsGrouped();
+    $profile = $profileObj->getProfile();
+    $projects = $projectObj->getAllProjects();
+    $skillsGrouped = $skillObj->getSkillsGrouped();
+} else {
+    $snapshot = Database::loadSnapshot();
+    $profile = $snapshot['profile'] ?? [];
+    $projects = $snapshot['projects'] ?? [];
+    $skillsGrouped = $snapshot['skills_grouped'] ?? [];
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">

@@ -11,7 +11,38 @@ $database = new Database();
 $db = $database->getConnection();
 
 if (!$db) {
-    echo json_encode(["status" => "error", "message" => "Database connection failed"]);
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+        echo json_encode(["status" => "error", "message" => "Read-only mode without database"]);
+        exit;
+    }
+    $snapshot = Database::loadSnapshot();
+    $items = $snapshot['projects'] ?? [];
+    if (isset($_GET['id'])) {
+        $found = null;
+        foreach ($items as $p) {
+            if ((int)$p['id'] === (int)$_GET['id']) {
+                $found = $p;
+                break;
+            }
+        }
+        echo json_encode($found ? ["status" => "success", "project" => $found] : ["status" => "error", "message" => "Project not found"]);
+    } else {
+        $type = $_GET['type'] ?? null;
+        $search = $_GET['search'] ?? null;
+        $filtered = array_values(array_filter($items, function ($p) use ($type, $search) {
+            if (!empty($type) && $type !== 'All' && ($p['project_type'] ?? '') !== $type) {
+                return false;
+            }
+            if (!empty($search)) {
+                $hay = strtolower(($p['title'] ?? '') . ' ' . ($p['description'] ?? ''));
+                if (strpos($hay, strtolower($search)) === false) {
+                    return false;
+                }
+            }
+            return true;
+        }));
+        echo json_encode(["status" => "success", "projects" => $filtered]);
+    }
     exit;
 }
 

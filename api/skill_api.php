@@ -11,7 +11,23 @@ $database = new Database();
 $db = $database->getConnection();
 
 if (!$db) {
-    echo json_encode(["status" => "error", "message" => "Database connection failed"]);
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+        echo json_encode(["status" => "error", "message" => "Read-only mode without database"]);
+        exit;
+    }
+    $snapshot = Database::loadSnapshot();
+    $grouped = $snapshot['skills_grouped'] ?? [];
+    if (isset($_GET['grouped'])) {
+        echo json_encode(["status" => "success", "categories" => $grouped]);
+    } else {
+        $flat = [];
+        foreach ($grouped as $list) {
+            foreach ($list as $item) {
+                $flat[] = $item;
+            }
+        }
+        echo json_encode(["status" => "success", "skills" => $flat]);
+    }
     exit;
 }
 

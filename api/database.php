@@ -7,6 +7,10 @@ class Database {
     public $conn;
 
     public function getConnection() {
+        if (getenv('VERCEL')) {
+            return null;
+        }
+
         $this->conn = null;
         try {
             $this->conn = new PDO(
@@ -26,6 +30,15 @@ class Database {
             exit();
         }
         return $this->conn;
+    }
+
+    public static function loadSnapshot() {
+        $path = __DIR__ . '/../database/data.json';
+        if (!file_exists($path)) {
+            return ['profile' => [], 'projects' => [], 'skills_grouped' => []];
+        }
+        $decoded = json_decode(file_get_contents($path), true);
+        return is_array($decoded) ? $decoded : ['profile' => [], 'projects' => [], 'skills_grouped' => []];
     }
 }
 ?>
