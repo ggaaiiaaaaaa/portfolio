@@ -108,26 +108,46 @@ $db = $database->getConnection();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resume Content Management System</title>
     <link rel="stylesheet" href="cms.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-    <!-- Top Header -->
-    <header class="cms-header">
-        <div class="cms-brand">
-            <a href="index.php" class="cms-logo">RJB CMS</a>
-            <span class="cms-title">Resume Content Management</span>
-        </div>
+    <div class="cms-shell">
+        <!-- Sticky Left Sidebar (Matches Portfolio Split-Screen) -->
+        <aside class="cms-sidebar">
+            <div>
+                <div class="cms-brand">
+                    <a href="index.php" class="cms-logo">RJB CMS</a>
+                    <div>
+                        <div class="cms-title">Portfolio CMS</div>
+                        <div class="cms-sub">Content Manager</div>
+                    </div>
+                </div>
 
-        <div class="cms-header-actions">
-            <span id="dbStatus" class="db-pill">Checking DB...</span>
-            <a href="../" target="_blank" class="cms-link primary">View Live Portfolio</a>
-            <a href="?logout=1" class="cms-link" style="color: #dc2626;">Logout</a>
-        </div>
-    </header>
+                <div style="margin-bottom: 24px;">
+                    <span id="dbStatus" class="db-pill">Checking DB...</span>
+                </div>
 
-    <div class="container">
-        <!-- Summary Stats Bar -->
-        <div class="stats-bar">
+                <nav class="cms-nav" aria-label="CMS sections">
+                    <button class="tab-item active" onclick="showTab('projectsTab', this)">Projects</button>
+                    <button class="tab-item" onclick="showTab('profileTab', this)">Profile &amp; Bio</button>
+                    <button class="tab-item" onclick="showTab('skillsTab', this)">Skills Matrix</button>
+                    <button class="tab-item" onclick="showTab('messagesTab', this)">Inquiries Inbox</button>
+                </nav>
+            </div>
+
+            <div class="cms-sidebar-actions">
+                <a href="../" target="_blank" class="cms-link primary" style="flex: 1; text-align: center;">View Portfolio</a>
+                <a href="?logout=1" class="cms-link cms-logout">Logout</a>
+            </div>
+        </aside>
+
+        <!-- Scrollable Right Main -->
+        <main class="cms-main">
+            <!-- Summary Stats Bar -->
+            <div class="stats-bar">
             <div class="stat-box">
                 <div class="stat-num" id="statProjects">--</div>
                 <div class="stat-name">Active Projects</div>
@@ -140,14 +160,6 @@ $db = $database->getConnection();
                 <div class="stat-num" id="statMessages" style="color: #2563eb;">--</div>
                 <div class="stat-name">Inquiries Received</div>
             </div>
-        </div>
-
-        <!-- Navigation Tabs -->
-        <div class="tabs">
-            <button class="tab-item active" onclick="showTab('projectsTab', this)">Projects</button>
-            <button class="tab-item" onclick="showTab('profileTab', this)">Profile & Bio</button>
-            <button class="tab-item" onclick="showTab('skillsTab', this)">Skills Matrix</button>
-            <button class="tab-item" onclick="showTab('messagesTab', this)">Inquiries Inbox</button>
         </div>
 
         <!-- TAB 1: PROJECTS -->
@@ -196,7 +208,7 @@ $db = $database->getConnection();
             </div>
 
             <div class="form-group">
-                <label>Sub-Headline</label>
+                <label>Sidebar Pitch / Sub-Headline</label>
                 <input type="text" id="profSubHeadline" class="input">
             </div>
 
@@ -308,6 +320,7 @@ $db = $database->getConnection();
                 </table>
             </div>
         </div>
+        </main>
     </div>
 
     <!-- MODAL: ADD / EDIT PROJECT -->
@@ -351,9 +364,15 @@ $db = $database->getConnection();
                     </div>
                 </div>
 
-                <div class="form-group">
-                    <label>Tags (comma separated)</label>
-                    <input type="text" id="projTags" class="input" placeholder="PHP, MySQL, JavaScript">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Image URL</label>
+                        <input type="text" id="projImageUrl" class="input" placeholder="assets/img/projects/example.jpg">
+                    </div>
+                    <div class="form-group">
+                        <label>Tags (comma separated)</label>
+                        <input type="text" id="projTags" class="input" placeholder="PHP, MySQL, JavaScript">
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">

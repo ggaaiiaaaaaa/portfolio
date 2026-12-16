@@ -62,7 +62,7 @@ if ($db) {
                 </div>
 
                 <p class="hero-pitch">
-                    Building practical web applications, REST APIs, and clean interfaces with PHP, MySQL, and JavaScript.
+                    <?= htmlspecialchars($profile['sub_headline'] ?? 'Building practical web applications, REST APIs, and clean interfaces with PHP, MySQL, and JavaScript.') ?>
                 </p>
 
                 <nav class="split-nav nav-links" aria-label="Section navigation">

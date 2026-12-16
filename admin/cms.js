@@ -129,6 +129,7 @@ function openAddProjectModal() {
     document.getElementById('projDesc').value = '';
     document.getElementById('projRepo').value = '';
     document.getElementById('projLive').value = '';
+    document.getElementById('projImageUrl').value = '';
     document.getElementById('projTags').value = '';
     openModal('projModal');
 }
@@ -146,6 +147,7 @@ function openEditProjectModal(id) {
                 document.getElementById('projDesc').value = p.description;
                 document.getElementById('projRepo').value = p.repo_url || '';
                 document.getElementById('projLive').value = p.live_url || '';
+                document.getElementById('projImageUrl').value = p.image_url || '';
                 document.getElementById('projTags').value = (p.tags || []).join(', ');
                 openModal('projModal');
             }
@@ -159,6 +161,7 @@ function saveProjectItem() {
     const desc = document.getElementById('projDesc').value.trim();
     const repo = document.getElementById('projRepo').value.trim();
     const live = document.getElementById('projLive').value.trim();
+    const imageUrl = document.getElementById('projImageUrl').value.trim();
     const tags = document.getElementById('projTags').value.split(',').map(t => t.trim()).filter(t => t !== '');
 
     if (!title || !desc) {
@@ -173,6 +176,7 @@ function saveProjectItem() {
         description: desc,
         repo_url: repo,
         live_url: live,
+        image_url: imageUrl || null,
         tags: tags,
         is_featured: 1
     };
