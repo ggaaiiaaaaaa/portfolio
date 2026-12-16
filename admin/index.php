@@ -5,7 +5,97 @@
  */
 
 require_once __DIR__ . '/../api/database.php';
-require_once __DIR__ . '/../class/DbTest.php';
+require_once __DIR__ . '/../api/auth_helper.php';
+
+$loginError = cmsHandleAuthRequest();
+
+if (!cmsIsAuthenticated()):
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CMS Login | RJB Portfolio</title>
+    <link rel="stylesheet" href="cms.css">
+    <style>
+        .login-wrap {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+        .login-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        .login-sub {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .login-error {
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            color: #dc2626;
+            font-size: 13px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-bottom: 14px;
+        }
+        .login-back {
+            display: inline-block;
+            margin-top: 14px;
+            font-size: 13px;
+            color: #64748b;
+            text-decoration: none;
+        }
+        .login-back:hover { color: #0f172a; }
+    </style>
+</head>
+<body>
+    <div class="login-wrap">
+        <div class="login-card">
+            <div class="login-title">RJB CMS Login</div>
+            <p class="login-sub">Sign in to manage portfolio projects, profile, and skills.</p>
+
+            <?php if ($loginError !== ''): ?>
+                <div class="login-error"><?= htmlspecialchars($loginError) ?></div>
+            <?php endif; ?>
+
+            <form method="POST" action="index.php">
+                <input type="hidden" name="cms_login" value="1">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="cms_username" class="input" required autofocus>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="cms_password" class="input" required>
+                </div>
+                <button type="submit" class="btn-save" style="width: 100%; margin-top: 6px;">Sign In</button>
+            </form>
+
+            <a href="../" class="login-back">&larr; Back to Portfolio</a>
+        </div>
+    </div>
+</body>
+</html>
+<?php
+exit;
+endif;
 
 $database = new Database();
 $db = $database->getConnection();
@@ -30,8 +120,9 @@ $db = $database->getConnection();
 
         <div class="cms-header-actions">
             <span id="dbStatus" class="db-pill">Checking DB...</span>
-            <a href="../test_connection.php" target="_blank" class="cms-link">Test DB API</a>
-            <a href="../index.php" target="_blank" class="cms-link primary">View Live Resume</a>
+            <a href="../api/test_connection.php" target="_blank" class="cms-link">Test DB API</a>
+            <a href="../" target="_blank" class="cms-link primary">View Live Resume</a>
+            <a href="?logout=1" class="cms-link" style="color: #fca5a5;">Logout</a>
         </div>
     </header>
 
