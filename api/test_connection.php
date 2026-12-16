@@ -3,8 +3,7 @@ header("Content-Type: application/json");
 header("Access-Control-Allow-Origin: *");
 header("Access-Control-Allow-Methods: GET");
 
-include_once 'database.php';
-include_once '../class/DbTest.php';
+include_once __DIR__ . '/database.php';
 
 $database = new Database();
 $db = $database->getConnection();
@@ -17,6 +16,7 @@ if (!$db && Database::hasSupabase()) {
     exit;
 }
 
+include_once __DIR__ . '/../class/DbTest.php';
 $dbTest = new DbTest($db);
 $response = $dbTest->checkConnection();
 

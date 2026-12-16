@@ -5,15 +5,16 @@
  */
 
 require_once __DIR__ . '/api/database.php';
-require_once __DIR__ . '/class/DbTest.php';
-require_once __DIR__ . '/class/Profile.php';
-require_once __DIR__ . '/class/Project.php';
-require_once __DIR__ . '/class/Skill.php';
 
 $database = new Database();
 $db = $database->getConnection();
 
 if ($db) {
+    require_once __DIR__ . '/class/DbTest.php';
+    require_once __DIR__ . '/class/Profile.php';
+    require_once __DIR__ . '/class/Project.php';
+    require_once __DIR__ . '/class/Skill.php';
+
     $dbTest = new DbTest($db);
     $dbStatus = $dbTest->checkConnection();
 
