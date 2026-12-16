@@ -239,17 +239,17 @@ function loadProfileData() {
                 if (p.site_content) {
                     sc = typeof p.site_content === 'string' ? JSON.parse(p.site_content || '{}') : p.site_content;
                 }
-                document.getElementById('siteAboutSub').value = sc.about_sub || '';
-                document.getElementById('siteAvailability').value = sc.availability || '';
-                document.getElementById('siteFocus1').value = sc.focus_1 || '';
-                document.getElementById('siteFocus2').value = sc.focus_2 || '';
-                document.getElementById('siteFocus3').value = sc.focus_3 || '';
-                document.getElementById('siteExpSub').value = sc.exp_sub || '';
-                document.getElementById('siteExpFocus').value = sc.exp_focus || '';
-                document.getElementById('siteExpSummary').value = sc.exp_summary || '';
-                document.getElementById('siteProjSub').value = sc.proj_sub || '';
-                document.getElementById('siteSkillsSub').value = sc.skills_sub || '';
-                document.getElementById('siteContactSub').value = sc.contact_sub || '';
+                document.getElementById('siteAboutSub').value = sc.about_sub || 'Background, core focus, and education';
+                document.getElementById('siteAvailability').value = sc.availability || 'Open to Junior Developer Roles';
+                document.getElementById('siteFocus1').value = sc.focus_1 || 'Backend & APIs: Modular PHP, authentication, and RESTful endpoints';
+                document.getElementById('siteFocus2').value = sc.focus_2 || 'Databases: Schema design and query optimization in MySQL & SQLite';
+                document.getElementById('siteFocus3').value = sc.focus_3 || 'Front-End: Responsive layouts, clean UI, and vanilla JavaScript';
+                document.getElementById('siteExpSub').value = sc.exp_sub || 'Front-end & web development at ITMonsters Production Co.';
+                document.getElementById('siteExpFocus').value = sc.exp_focus || 'Front-End & WordPress';
+                document.getElementById('siteExpSummary').value = sc.exp_summary || 'During this internship at ITMonsters Production Co., I led front-end development and WordPress migration for the Kings Group cooperative website. Core contributions included building responsive page templates from wireframes, creating interactive JavaScript tools (such as real-time pricing estimators and CV upload forms), configuring Advanced Custom Fields (ACF), auditing Core Web Vitals, and implementing asynchronous AJAX email notifications with custom SMTP configurations.';
+                document.getElementById('siteProjSub').value = sc.proj_sub || 'Selected web applications and systems built with PHP, MySQL, SQLite, and JavaScript';
+                document.getElementById('siteSkillsSub').value = sc.skills_sub || 'Languages, databases, and tools';
+                document.getElementById('siteContactSub').value = sc.contact_sub || 'Send a message or connect directly';
             }
         });
 }

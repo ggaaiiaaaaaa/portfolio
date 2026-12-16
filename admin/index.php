@@ -312,18 +312,19 @@ $db = $database->getConnection();
                     <textarea id="siteExpSummary" class="textarea" style="min-height: 90px;" placeholder="Summary of what you built and delivered..."></textarea>
                 </div>
 
-                <div class="form-grid-3">
-                    <div class="form-group">
-                        <label>Projects Subtitle</label>
-                        <input type="text" id="siteProjSub" class="input" placeholder="Selected web applications and systems...">
-                    </div>
+                <div class="form-group">
+                    <label>Projects Subtitle</label>
+                    <input type="text" id="siteProjSub" class="input">
+                </div>
+
+                <div class="form-grid-2">
                     <div class="form-group">
                         <label>Skills Subtitle</label>
-                        <input type="text" id="siteSkillsSub" class="input" placeholder="Languages, databases, and tools">
+                        <input type="text" id="siteSkillsSub" class="input">
                     </div>
                     <div class="form-group">
                         <label>Contact Subtitle</label>
-                        <input type="text" id="siteContactSub" class="input" placeholder="Send a message or connect directly">
+                        <input type="text" id="siteContactSub" class="input">
                     </div>
                 </div>
             </div>
