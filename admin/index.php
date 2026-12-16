@@ -120,8 +120,7 @@ $db = $database->getConnection();
 
         <div class="cms-header-actions">
             <span id="dbStatus" class="db-pill">Checking DB...</span>
-            <a href="../api/test_connection.php" target="_blank" class="cms-link">Test DB API</a>
-            <a href="../" target="_blank" class="cms-link primary">View Live Resume</a>
+            <a href="../" target="_blank" class="cms-link primary">View Live Portfolio</a>
             <a href="?logout=1" class="cms-link" style="color: #dc2626;">Logout</a>
         </div>
     </header>
@@ -229,15 +228,15 @@ $db = $database->getConnection();
 
             <div class="form-grid-3">
                 <div class="form-group">
-                    <label>Company (Internship)</label>
+                    <label>Company</label>
                     <input type="text" id="profCompany" class="input">
                 </div>
                 <div class="form-group">
-                    <label>Role (Internship)</label>
+                    <label>Role</label>
                     <input type="text" id="profRoleIntern" class="input">
                 </div>
                 <div class="form-group">
-                    <label>Project (Internship)</label>
+                    <label>Primary Project</label>
                     <input type="text" id="profInternProject" class="input">
                 </div>
             </div>
@@ -256,30 +255,6 @@ $db = $database->getConnection();
             <div class="form-group">
                 <label>Resume Bio</label>
                 <textarea id="profBio" class="textarea" style="min-height: 100px;"></textarea>
-            </div>
-
-            <!-- Certifications Section -->
-            <div style="margin-top: 24px; padding-top: 18px; border-top: 1px solid #e2e8f0;">
-                <div class="panel-title" style="margin-bottom: 12px;">Certifications & Seminars</div>
-                <div id="certList" style="margin-bottom: 16px;"></div>
-
-                <div class="form-grid-3" style="align-items: flex-end;">
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>Title</label>
-                        <input type="text" id="addCertTitle" class="input" placeholder="Google I/O Extended...">
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                        <label>Organization</label>
-                        <input type="text" id="addCertOrg" class="input" placeholder="GDG Zamboanga...">
-                    </div>
-                    <div style="display: flex; gap: 8px;">
-                        <div style="flex: 1;">
-                            <label>Year</label>
-                            <input type="text" id="addCertYear" class="input" placeholder="2025">
-                        </div>
-                        <button class="btn-add" style="margin-top: 19px;" onclick="addCertInline()">+ Add</button>
-                    </div>
-                </div>
             </div>
         </div>
 

@@ -230,8 +230,6 @@ function loadProfileData() {
                 document.getElementById('profLinkedIn').value = p.linkedin_url || '';
                 document.getElementById('profGitHub').value = p.github_url || '';
                 document.getElementById('profBio').value = p.bio || '';
-
-                renderCertList(data.certifications || []);
             }
         });
 }
@@ -270,61 +268,6 @@ function saveProfileChanges() {
         showToast(data.message || 'Profile updated successfully!');
         loadProfileData();
     });
-}
-
-function renderCertList(certs) {
-    const list = document.getElementById('certList');
-    if (!list) return;
-
-    list.innerHTML = certs.map(c => `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:4px; margin-bottom:6px;">
-            <div>
-                <strong>${escapeHtml(c.title)}</strong> 
-                <span style="color:#64748b; font-size:12px;">– ${escapeHtml(c.organization)} (${escapeHtml(c.year)})</span>
-            </div>
-            <button class="btn-action btn-delete" onclick="removeCert(${c.id})">Delete</button>
-        </div>
-    `).join('') || '<div style="color:#64748b; font-size:13px;">No certifications added yet.</div>';
-}
-
-function addCertInline() {
-    const title = document.getElementById('addCertTitle').value.trim();
-    const org = document.getElementById('addCertOrg').value.trim();
-    const year = document.getElementById('addCertYear').value.trim();
-
-    if (!title || !org || !year) {
-        alert("Please enter Title, Organization, and Year.");
-        return;
-    }
-
-    fetch('../api/profile_api.php', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            action: 'add_cert',
-            title: title,
-            organization: org,
-            year: year
-        })
-    })
-    .then(res => res.json())
-    .then(data => {
-        showToast(data.message);
-        document.getElementById('addCertTitle').value = '';
-        document.getElementById('addCertOrg').value = '';
-        document.getElementById('addCertYear').value = '';
-        loadProfileData();
-    });
-}
-
-function removeCert(id) {
-    if (!confirm("Remove this certification?")) return;
-    fetch(`../api/profile_api.php?cert_id=${id}`, { method: 'DELETE' })
-        .then(res => res.json())
-        .then(data => {
-            showToast(data.message);
-            loadProfileData();
-        });
 }
 
 // ------------------------------------------------------------------------------
