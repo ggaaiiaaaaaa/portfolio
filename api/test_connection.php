@@ -9,6 +9,14 @@ include_once '../class/DbTest.php';
 $database = new Database();
 $db = $database->getConnection();
 
+if (!$db && Database::hasSupabase()) {
+    $res = Database::supabaseRequest('GET', 'projects?select=id&limit=1');
+    echo json_encode($res['ok']
+        ? ["status" => "success", "database" => "Supabase"]
+        : ["status" => "error", "message" => $res['error'] ?? "Supabase connection failed"]);
+    exit;
+}
+
 $dbTest = new DbTest($db);
 $response = $dbTest->checkConnection();
 

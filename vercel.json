@@ -7,6 +7,9 @@
   },
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/admin/cms.css", "dest": "/admin/cms.css" },
+    { "src": "/admin/cms.js", "dest": "/admin/cms.js" },
+    { "src": "/admin(?:/index\\.php)?/?", "dest": "/api/admin.php" },
     { "src": "/assets/(.*)", "dest": "/assets/$1" },
     { "src": "/styles.css", "dest": "/styles.css" },
     { "src": "/script.js", "dest": "/script.js" },

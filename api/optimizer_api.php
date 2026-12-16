@@ -11,6 +11,20 @@ $database = new Database();
 $db = $database->getConnection();
 
 if (!$db) {
+    if (Database::hasSupabase()) {
+        $proj = Database::supabaseRequest('GET', 'projects?select=id');
+        $skill = Database::supabaseRequest('GET', 'skills?select=id');
+        $msg = Database::supabaseRequest('GET', 'messages?select=id');
+        echo json_encode([
+            "status" => "success",
+            "stats" => [
+                "projects" => ["count" => count($proj['data'] ?? [])],
+                "skills" => ["count" => count($skill['data'] ?? [])],
+                "messages" => ["count" => count($msg['data'] ?? [])]
+            ]
+        ]);
+        exit;
+    }
     echo json_encode(["status" => "error", "message" => "Database connection failed"]);
     exit;
 }
