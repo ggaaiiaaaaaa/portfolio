@@ -58,9 +58,11 @@ class Database {
 
         $headers = [
             'apikey: ' . $apiKey,
-            'Authorization: Bearer ' . $apiKey,
             'Content-Type: application/json'
         ];
+        if (strpos($apiKey, 'eyJ') === 0) {
+            $headers[] = 'Authorization: Bearer ' . $apiKey;
+        }
         if ($prefer) {
             $headers[] = 'Prefer: ' . $prefer;
         }
