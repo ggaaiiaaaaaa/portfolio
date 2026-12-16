@@ -250,8 +250,47 @@ function loadProfileData() {
                 document.getElementById('siteProjSub').value = sc.proj_sub || 'Selected web applications and systems built with PHP, MySQL, SQLite, and JavaScript';
                 document.getElementById('siteSkillsSub').value = sc.skills_sub || 'Languages, databases, and tools';
                 document.getElementById('siteContactSub').value = sc.contact_sub || 'Send a message or connect directly';
+                const profImg = sc.profile_image || 'assets/img/profile.jpg';
+                document.getElementById('siteProfileImage').value = profImg;
+                updateProfileImgPreview(profImg);
             }
         });
+}
+
+function updateProfileImgPreview(val) {
+    const img = document.getElementById('profImgPreview');
+    if (!img) return;
+    if (!val) {
+        img.src = '../assets/img/profile.jpg';
+    } else if (val.startsWith('http') || val.startsWith('data:') || val.startsWith('/')) {
+        img.src = val;
+    } else {
+        img.src = '../' + val;
+    }
+}
+
+function handleProfileImageUpload(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const max = 400;
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            document.getElementById('siteProfileImage').value = dataUrl;
+            updateProfileImgPreview(dataUrl);
+            showToast('Photo ready — click Save Changes to apply.');
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
 }
 
 function saveProfileChanges() {
@@ -272,6 +311,7 @@ function saveProfileChanges() {
         github_url: document.getElementById('profGitHub').value.trim(),
         bio: document.getElementById('profBio').value.trim(),
         site_content: {
+            profile_image: document.getElementById('siteProfileImage').value.trim() || 'assets/img/profile.jpg',
             about_sub: document.getElementById('siteAboutSub').value.trim() || 'Background, core focus, and education',
             availability: document.getElementById('siteAvailability').value.trim() || 'Open to Junior Developer Roles',
             focus_1: document.getElementById('siteFocus1').value.trim() || 'Backend & APIs: Modular PHP, authentication, and RESTful endpoints',

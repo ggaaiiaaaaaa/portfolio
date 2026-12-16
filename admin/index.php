@@ -173,6 +173,20 @@ $db = $database->getConnection();
                     <button class="btn-add" onclick="saveProfileChanges()">Save Changes</button>
                 </div>
 
+                <div class="form-group">
+                    <label>Profile Picture (Upload or URL)</label>
+                    <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+                        <img id="profImgPreview" src="../assets/img/profile.jpg" alt="Profile preview" style="width: 56px; height: 56px; border-radius: 6px; object-fit: cover; border: 1px solid #cbd5e1; background: #f8fafc;">
+                        <div style="flex: 1; min-width: 220px; display: flex; gap: 8px; align-items: center;">
+                            <input type="text" id="siteProfileImage" class="input" placeholder="assets/img/profile.jpg" oninput="updateProfileImgPreview(this.value)">
+                            <label class="btn-cancel" style="margin: 0; cursor: pointer; white-space: nowrap;">
+                                Upload
+                                <input type="file" accept="image/*" style="display: none;" onchange="handleProfileImageUpload(this)">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-grid-2">
                     <div class="form-group">
                         <label>Full Name *</label>

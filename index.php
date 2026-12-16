@@ -47,7 +47,14 @@ $host = $_SERVER['HTTP_HOST'] ?? 'portfolio-ads-tawny.vercel.app';
 $baseOrigin = $scheme . '://' . $host;
 $ogTitle = ($profile['full_name'] ?? 'Rhon James Barcelona') . ' | ' . ($profile['headline'] ?? 'Junior Developer');
 $ogDesc = $profile['sub_headline'] ?? 'Building practical web applications, REST APIs, and clean interfaces with PHP, MySQL, and JavaScript.';
-$ogImage = $baseOrigin . '/assets/img/profile.jpg';
+$profileImg = !empty($site['profile_image']) ? $site['profile_image'] : 'assets/img/profile.jpg';
+if (strpos($profileImg, 'http://') === 0 || strpos($profileImg, 'https://') === 0) {
+    $ogImage = $profileImg;
+} elseif (strpos($profileImg, 'data:') === 0) {
+    $ogImage = $baseOrigin . '/assets/img/profile.jpg';
+} else {
+    $ogImage = $baseOrigin . '/' . ltrim($profileImg, '/');
+}
 ?>
 <head>
     <meta charset="UTF-8">
@@ -76,7 +83,7 @@ $ogImage = $baseOrigin . '/assets/img/profile.jpg';
             <div class="split-sidebar-top">
                 <div class="hero-identity">
                     <div class="hero-photo-wrap">
-                        <img src="assets/img/profile.jpg" alt="<?= htmlspecialchars($profile['full_name'] ?? 'Rhon James Barcelona') ?>">
+                        <img src="<?= htmlspecialchars($profileImg) ?>" alt="<?= htmlspecialchars($profile['full_name'] ?? 'Rhon James Barcelona') ?>">
                     </div>
                     <div>
                         <h1 class="hero-name"><?= htmlspecialchars($profile['full_name'] ?? 'Rhon James Barcelona') ?></h1>
