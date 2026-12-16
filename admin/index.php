@@ -122,7 +122,7 @@ $db = $database->getConnection();
             <span id="dbStatus" class="db-pill">Checking DB...</span>
             <a href="../api/test_connection.php" target="_blank" class="cms-link">Test DB API</a>
             <a href="../" target="_blank" class="cms-link primary">View Live Resume</a>
-            <a href="?logout=1" class="cms-link" style="color: #fca5a5;">Logout</a>
+            <a href="?logout=1" class="cms-link" style="color: #dc2626;">Logout</a>
         </div>
     </header>
 
