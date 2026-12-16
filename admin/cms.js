@@ -130,6 +130,7 @@ function openAddProjectModal() {
     document.getElementById('projRepo').value = '';
     document.getElementById('projLive').value = '';
     document.getElementById('projImageUrl').value = '';
+    updateProjImgPreview('');
     document.getElementById('projTags').value = '';
     openModal('projModal');
 }
@@ -148,10 +149,50 @@ function openEditProjectModal(id) {
                 document.getElementById('projRepo').value = p.repo_url || '';
                 document.getElementById('projLive').value = p.live_url || '';
                 document.getElementById('projImageUrl').value = p.image_url || '';
+                updateProjImgPreview(p.image_url || '');
                 document.getElementById('projTags').value = (p.tags || []).join(', ');
                 openModal('projModal');
             }
         });
+}
+
+function updateProjImgPreview(val) {
+    const img = document.getElementById('projImgPreview');
+    if (!img) return;
+    if (!val) {
+        img.style.display = 'none';
+        return;
+    }
+    img.style.display = 'block';
+    if (val.startsWith('http') || val.startsWith('data:') || val.startsWith('/')) {
+        img.src = val;
+    } else {
+        img.src = '../' + val;
+    }
+}
+
+function handleProjectImageUpload(input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+            const max = 800;
+            const scale = Math.min(1, max / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            document.getElementById('projImageUrl').value = dataUrl;
+            updateProjImgPreview(dataUrl);
+            showToast('Project image ready — click Save Project.');
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
 }
 
 function saveProjectItem() {

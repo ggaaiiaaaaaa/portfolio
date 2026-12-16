@@ -463,15 +463,23 @@ $db = $database->getConnection();
                     </div>
                 </div>
 
-                <div class="form-grid-2">
-                    <div class="form-group">
-                        <label>Image URL</label>
-                        <input type="text" id="projImageUrl" class="input" placeholder="assets/img/projects/example.jpg">
+                <div class="form-group">
+                    <label>Project Image (Upload or URL)</label>
+                    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <img id="projImgPreview" src="../assets/img/projects/logiflow.jpg" alt="Project preview" style="width: 80px; height: 45px; border-radius: 6px; object-fit: cover; border: 1px solid #cbd5e1; background: #f8fafc; display: none;">
+                        <div style="flex: 1; min-width: 220px; display: flex; gap: 8px; align-items: center;">
+                            <input type="text" id="projImageUrl" class="input" placeholder="assets/img/projects/example.jpg" oninput="updateProjImgPreview(this.value)">
+                            <label class="btn-cancel" style="margin: 0; cursor: pointer; white-space: nowrap;">
+                                Upload
+                                <input type="file" accept="image/*" style="display: none;" onchange="handleProjectImageUpload(this)">
+                            </label>
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label>Tags (comma separated)</label>
-                        <input type="text" id="projTags" class="input" placeholder="PHP, MySQL, JavaScript">
-                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="projTags" class="input" placeholder="PHP, MySQL, JavaScript">
                 </div>
             </div>
             <div class="modal-footer">
