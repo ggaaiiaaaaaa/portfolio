@@ -11,16 +11,34 @@ $database = new Database();
 $db = $database->getConnection();
 
 if (!$db) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
-        echo json_encode(["status" => "error", "message" => "Read-only mode without database"]);
+    $method = $_SERVER['REQUEST_METHOD'];
+    $snapshot = Database::loadSnapshot();
+
+    if ($method === 'GET') {
+        echo json_encode([
+            "status" => "success",
+            "profile" => $snapshot['profile'] ?? [],
+            "certifications" => []
+        ]);
         exit;
     }
-    $snapshot = Database::loadSnapshot();
-    echo json_encode([
-        "status" => "success",
-        "profile" => $snapshot['profile'] ?? [],
-        "certifications" => []
-    ]);
+
+    if ($method === 'PUT' || $method === 'POST') {
+        $data = json_decode(file_get_contents("php://input"), true);
+        if (!$data) {
+            echo json_encode(["status" => "error", "message" => "Invalid JSON input"]);
+            exit;
+        }
+        $snapshot['profile'] = array_merge($snapshot['profile'] ?? [], $data);
+        if (Database::saveSnapshot($snapshot)) {
+            echo json_encode(["status" => "success", "message" => "Profile updated successfully", "profile" => $snapshot['profile']]);
+        } else {
+            echo json_encode(["status" => "error", "message" => "Failed to save to JSONBin."]);
+        }
+        exit;
+    }
+
+    echo json_encode(["status" => "error", "message" => "Method not allowed"]);
     exit;
 }
 
