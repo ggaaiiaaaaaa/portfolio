@@ -1331,13 +1331,17 @@ section {
 }
 
 .split-sidebar .hero-identity {
-    gap: 16px;
-    margin-bottom: 16px;
+    gap: 18px;
+    margin-bottom: 18px;
 }
 
 .split-sidebar .hero-photo-wrap {
-    width: 84px;
-    height: 84px;
+    width: 112px;
+    height: 112px;
+}
+
+.split-sidebar .hero-photo-wrap img {
+    object-position: center 15%;
 }
 
 .split-sidebar .hero-name {
