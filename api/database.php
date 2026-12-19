@@ -24,9 +24,16 @@ class Database {
                     $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
                 }
                 if (defined('PDO::MYSQL_ATTR_SSL_CA')) {
-                    $caPath = '/etc/ssl/certs/ca-certificates.crt';
-                    if (file_exists($caPath)) {
-                        $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+                    $caCandidates = [
+                        __DIR__ . '/../config/isrgrootx1.pem',
+                        '/etc/ssl/certs/ca-certificates.crt',
+                        '/etc/pki/tls/certs/ca-bundle.crt'
+                    ];
+                    foreach ($caCandidates as $caPath) {
+                        if (file_exists($caPath)) {
+                            $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+                            break;
+                        }
                     }
                 }
                 $this->conn = new PDO(
