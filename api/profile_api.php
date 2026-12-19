@@ -107,7 +107,8 @@ switch ($method) {
                 $data['github_url'] ?? '',
                 $data['company'] ?? 'ITMonsters Production Co.',
                 $data['role_intern'] ?? 'Intern',
-                $data['intern_project'] ?? 'Kings Group Website Redesign'
+                $data['intern_project'] ?? 'Kings Group Website Redesign',
+                isset($data['site_content']) ? (is_string($data['site_content']) ? $data['site_content'] : json_encode($data['site_content'], JSON_UNESCAPED_SLASHES)) : null
             );
 
             if ($result) {

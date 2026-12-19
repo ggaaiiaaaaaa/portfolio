@@ -14,7 +14,7 @@ class Profile {
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function updateProfile($id, $fullName, $headline, $subHeadline, $bio, $university, $degree, $location, $email, $phone, $linkedin, $github, $company, $roleIntern, $internProject) {
+    public function updateProfile($id, $fullName, $headline, $subHeadline, $bio, $university, $degree, $location, $email, $phone, $linkedin, $github, $company, $roleIntern, $internProject, $siteContent = null) {
         $query = "UPDATE " . $this->table . " SET 
             full_name = ?, 
             headline = ?, 
@@ -29,7 +29,8 @@ class Profile {
             github_url = ?, 
             company = ?, 
             role_intern = ?, 
-            intern_project = ? 
+            intern_project = ?,
+            site_content = COALESCE(?, site_content)
             WHERE id = ?";
 
         $stmt = $this->conn->prepare($query);
@@ -47,7 +48,8 @@ class Profile {
             $github, 
             $company, 
             $roleIntern, 
-            $internProject, 
+            $internProject,
+            $siteContent,
             $id
         ]);
     }

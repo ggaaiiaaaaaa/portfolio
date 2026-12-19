@@ -55,6 +55,7 @@ CREATE TABLE `profile` (
     `role_intern` VARCHAR(100) DEFAULT 'Intern',
     `intern_project` VARCHAR(150) DEFAULT 'Kings Group Website Redesign',
     `resume_url` VARCHAR(255) DEFAULT '#',
+    `site_content` LONGTEXT NULL,
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
