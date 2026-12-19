@@ -7,6 +7,46 @@ class Database {
     public $conn;
 
     public function getConnection() {
+        $envHost = getenv('DB_HOST');
+        $envPort = getenv('DB_PORT') ?: '4000';
+        $envName = getenv('DB_NAME');
+        $envUser = getenv('DB_USER');
+        $envPass = getenv('DB_PASS');
+
+        if ($envHost && $envName && $envUser !== false) {
+            $this->conn = null;
+            try {
+                $options = [
+                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                ];
+                if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+                }
+                if (defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                    $caPath = '/etc/ssl/certs/ca-certificates.crt';
+                    if (file_exists($caPath)) {
+                        $options[PDO::MYSQL_ATTR_SSL_CA] = $caPath;
+                    }
+                }
+                $this->conn = new PDO(
+                    "mysql:host=" . $envHost . ";port=" . $envPort . ";dbname=" . $envName . ";charset=utf8mb4",
+                    $envUser,
+                    (string)$envPass,
+                    $options
+                );
+            } catch (PDOException $exception) {
+                http_response_code(500);
+                echo json_encode([
+                    "status" => "error",
+                    "message" => "TiDB / MySQL connection error.",
+                    "error" => $exception->getMessage()
+                ]);
+                exit();
+            }
+            return $this->conn;
+        }
+
         if (getenv('VERCEL')) {
             return null;
         }

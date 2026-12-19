@@ -100,8 +100,7 @@ CREATE TABLE `projects` (
     `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     INDEX `idx_project_type` (`project_type`),
-    INDEX `idx_featured_order` (`is_featured`, `display_order`),
-    FULLTEXT KEY `ft_project_search` (`title`, `description`)
+    INDEX `idx_featured_order` (`is_featured`, `display_order`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ------------------------------------------------------------------------------
